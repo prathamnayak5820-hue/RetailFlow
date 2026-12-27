@@ -43,4 +43,4 @@ def get_db():
         yield db
     finally:
         db.close()
-'@ | Set-Content backend\app\database.py -Encoding utf8
+
