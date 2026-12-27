@@ -1,213 +1,206 @@
-﻿\# RetailFlow
+﻿# RetailFlow – Smart Retail Store Management System
 
+A cloud-connected retail management application designed to help small retail businesses manage inventory, track sales, monitor expenses, and gain useful business insights through an AI-powered assistant.
 
+## About the Project
 
-\*\*Smart Retail Store Management System\*\*
+RetailFlow simplifies everyday retail operations by bringing inventory management, sales tracking, expense management, and AI-powered business assistance into one application.
 
+The project uses a Flutter mobile application connected to a FastAPI backend and a PostgreSQL cloud database.
 
+## Key Features
 
-RetailFlow is a mobile-based retail management application designed to help small retail businesses manage inventory, sales, expenses, and business performance.
+- **Inventory Management** – Add, update, and manage products, prices, stock levels, and categories.
+- **Sales Management** – Record sales and automatically update product stock.
+- **Expense Tracking** – Record and monitor business expenses.
+- **Dashboard & Reports** – View important business information and performance summaries.
+- **AI Business Assistant** – Ask questions about business performance, inventory, sales, expenses, and other supported retail information.
+- **Voice Interaction** – Interact with the assistant using voice input and text-to-speech.
+- **Cloud Database** – Store and access business data through a cloud-hosted PostgreSQL database.
+- **REST API** – Connect the Flutter frontend with backend services through FastAPI.
 
+## Technology Stack
 
+| Layer | Technologies |
+|---|---|
+| Mobile Frontend | Flutter, Dart |
+| Backend | Python, FastAPI |
+| Database | PostgreSQL, Neon |
+| ORM | SQLAlchemy |
+| AI Integration | Google Gemini API |
+| Deployment | Render |
+| Version Control | Git, GitHub |
 
-\## Features
-
-
-
-\- \*\*Dashboard:\*\* View important business metrics.
-
-\- \*\*Inventory Management:\*\* Add and manage products, prices, and stock levels.
-
-\- \*\*Sales Management:\*\* Record sales and automatically update inventory.
-
-\- \*\*Expense Tracking:\*\* Record and monitor business expenses.
-
-\- \*\*Analytics:\*\* Understand revenue, expenses, and estimated profit.
-
-\- \*\*AI Business Assistant:\*\* Ask questions about business performance using Gemini AI and actual PostgreSQL data.
-
-\- \*\*Voice Interaction:\*\* Ask business questions using speech and hear spoken responses.
-
-
-
-\## Technology Stack
-
-
-
-\### Frontend
-
-\- Flutter
-
-\- Dart
-
-
-
-\### Backend
-
-\- Python
-
-\- FastAPI
-
-\- SQLAlchemy
-
-\- Pydantic
-
-
-
-\### Database
-
-\- PostgreSQL
-
-
-
-\### AI Integration
-
-\- Google Gemini API
-
-
-
-\## Project Structure
-
-
+## System Architecture
 
 ```text
+       Flutter Mobile Application
+                  |
+                  | REST API
+                  |
+             FastAPI
+                  |
+        +---------+----------+
+        |                    |
+   PostgreSQL            Gemini API
+     (Neon)             AI Assistant
+        |
+   Business Data
+```
 
+## Project Structure
+
+```text
 RetailFlow/
-
-â”œâ”€â”€ backend/
-
-â”‚   â”œâ”€â”€ app/
-
-â”‚   â”‚   â”œâ”€â”€ routes/
-
-â”‚   â”‚   â”œâ”€â”€ services/
-
-â”‚   â”‚   â”œâ”€â”€ main.py
-
-â”‚   â”‚   â”œâ”€â”€ models.py
-
-â”‚   â”‚   â”œâ”€â”€ schemas.py
-
-â”‚   â”‚   â””â”€â”€ database.py
-
-â”‚   â”œâ”€â”€ tests/
-
-â”‚   â””â”€â”€ requirements.txt
-
-â”œâ”€â”€ database/
-
-â”œâ”€â”€ frontend/
-
-â”‚   â”œâ”€â”€ lib/
-
-â”‚   â”œâ”€â”€ android/
-
-â”‚   â”œâ”€â”€ ios/
-
-â”‚   â””â”€â”€ pubspec.yaml
-
-â””â”€â”€ README.md
-
+│
+├── backend/
+│   ├── app/
+│   │   ├── routes/
+│   │   ├── services/
+│   │   ├── main.py
+│   │   ├── models.py
+│   │   ├── schemas.py
+│   │   └── database.py
+│   │
+│   ├── tests/
+│   └── requirements.txt
+│
+├── frontend/
+│   ├── lib/
+│   │   ├── screens/
+│   │   ├── services/
+│   │   ├── widgets/
+│   │   └── main.dart
+│   │
+│   └── pubspec.yaml
+│
+├── .gitignore
+└── README.md
 ```
 
+## Getting Started
 
+### Prerequisites
 
-\## Local Development
+Make sure you have installed:
 
+- Python 3.11 or later
+- Flutter SDK
+- Dart SDK
+- PostgreSQL (if using a local database)
+- Android Studio or VS Code
 
-
-\### Backend
-
-
-
-1\. Navigate to the backend directory.
-
-2\. Create and activate a Python virtual environment.
-
-3\. Install dependencies:
-
-
+### 1. Clone the Repository
 
 ```bash
+git clone https://github.com/prathamnayak5820-hue/RetailFlow.git
 
+cd RetailFlow
+```
+
+### 2. Backend Setup
+
+Navigate to the backend directory:
+
+```bash
+cd backend
+```
+
+Create and activate a virtual environment:
+
+**Windows PowerShell:**
+
+```powershell
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+```
+
+Install dependencies:
+
+```bash
 pip install -r requirements.txt
-
 ```
 
+Create a `.env` file inside the backend directory:
 
+```env
+DATABASE_URL=your_postgresql_connection_string
+GEMINI_API_KEY=your_gemini_api_key
+```
 
-4\. Configure the required environment variables in `backend/.env`. Never commit this file.
-
-
-
-5\. Start the FastAPI server:
-
-
+Start the FastAPI server:
 
 ```bash
-
-uvicorn app.main:app --host 0.0.0.0 --port 8000
-
+uvicorn app.main:app --reload
 ```
 
-
-
-API documentation:
-
-
+Backend API documentation:
 
 ```text
-
-http://localhost:8000/docs
-
+http://127.0.0.1:8000/docs
 ```
 
+### 3. Frontend Setup
 
-
-\### Frontend
-
-
-
-Navigate to `frontend/` and run:
-
-
+Open another terminal:
 
 ```bash
-
-flutter pub get
-
-flutter run
-
+cd frontend
 ```
 
+Install Flutter dependencies:
 
+```bash
+flutter pub get
+```
 
-Configure the backend API URL for your development environment before running the application.
+Run the application:
 
+```bash
+flutter run
+```
 
+## Deployment
 
-\## Security
+RetailFlow uses cloud infrastructure to make the application accessible without requiring the developer's laptop to run the backend.
 
+| Component | Platform |
+|---|---|
+| Backend API | Render |
+| PostgreSQL Database | Neon |
+| Mobile Application | Android APK |
 
+**Production API:** https://retailflow-a1in.onrender.com/
 
-\- API credentials are stored in environment variables.
+**Health Check:** https://retailflow-a1in.onrender.com/health
 
-\- Gemini API requests are handled by the backend.
+## Security
 
-\- The AI assistant uses predefined business functions to retrieve business data rather than generating arbitrary SQL queries.
+- API keys and database credentials are stored in environment variables.
+- Sensitive configuration files are excluded from version control.
+- Database access is handled through the backend.
+- The Gemini API key is kept on the server rather than embedded in the mobile application.
 
+Never commit your actual `.env` file or API credentials to GitHub.
 
+## Future Improvements
 
-\## Project Status
+- Advanced sales analytics and visual reports.
+- Smart inventory recommendations.
+- Improved AI-powered business insights.
+- Multi-user access and role-based permissions.
+- Automated inventory alerts.
+- Enhanced reporting and business forecasting.
 
+## Project Information
 
+**Project Name:** RetailFlow  
+**Category:** Smart Retail Management System  
+**Frontend:** Flutter  
+**Backend:** FastAPI  
+**Database:** PostgreSQL  
+**AI Integration:** Google Gemini
 
-Core application development and local integration testing completed. Cloud deployment is the next step.
+---
 
-
-
-\---
-
-
-
-\*\*RetailFlow â€” Smarter Retail Management.\*\*
+*RetailFlow – Making retail management smarter, simpler, and more accessible.*
